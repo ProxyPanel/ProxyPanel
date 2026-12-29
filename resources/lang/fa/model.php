@@ -264,6 +264,8 @@ return [
         'codepay_url' => 'URL درخواست',
         'cryptomus_api_key' => 'کلید API',
         'cryptomus_merchant_uuid' => 'شناسه بازرگان',
+        'nano_address' => 'آدرس Nano',
+        'nano_rpc_url' => 'آدرس RPC نود Nano',
         'data_anomaly_notification' => 'اعلان ناهنجاری ترافیک',
         'data_exhaust_notification' => 'اعلان تمام شدن ترافیک',
         'ddns_key' => 'کلید DNS',

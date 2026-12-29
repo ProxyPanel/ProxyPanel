@@ -623,6 +623,7 @@ return [
                 'stripe' => 'Stripe',
                 'theadpay' => 'THeadPay',
                 'cryptomus' => 'Cryptomus',
+                'nano' => 'Nano (XNO)',
                 'youzan' => 'YouZan',
                 'bitpayx' => 'BitPayX',
             ],
@@ -635,6 +636,7 @@ return [
                 'paypal' => 'Mit Händlerkonto bei <a href="https://www.paypal.com/businessprofile/mytools/apiaccess/firstparty" target="_blank">API-Anmeldedaten-Antragsseite</a> anmelden um Anmeldedaten zu erhalten',
                 'theadpay' => 'Bitte bei <a href="https://theadpay.com/" target="_blank">THeadPay</a> Konto beantragen',
                 'cryptomus' => 'Bitte bei <a href="https://app.cryptomus.com/signup" target="_blank">Cryptomus</a> Konto beantragen und API-Schlüssel erhalten',
+                'nano' => 'Zahlungen gehen direkt auf Ihr eigenes Nano-Konto und werden von einem Nano-Node (eigener oder öffentlicher RPC) gelesen. XNO-Kurse aus dem currency-api-Feed',
             ],
         ],
         'placeholder' => [

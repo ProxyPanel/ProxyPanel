@@ -265,6 +265,8 @@ return [
         'codepay_url' => '请求URL',
         'cryptomus_api_key' => 'API key',
         'cryptomus_merchant_uuid' => 'Merchant ID',
+        'nano_address' => 'Nano 收款地址（自己的 nano_ 账户）',
+        'nano_rpc_url' => 'Nano 节点 RPC 地址',
         'data_anomaly_notification' => '流量异常通知',
         'data_exhaust_notification' => '流量耗尽通知',
         'ddns_key' => 'DNS Key',

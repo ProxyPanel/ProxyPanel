@@ -623,6 +623,7 @@ return [
                 'stripe' => 'Stripe',
                 'theadpay' => 'THeadPay',
                 'cryptomus' => 'Cryptomus',
+                'nano' => 'Nano (XNO)',
                 'youzan' => 'YouZan',
                 'bitpayx' => 'BitPayX',
             ],

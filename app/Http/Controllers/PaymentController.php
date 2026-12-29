@@ -13,6 +13,7 @@ use App\Services\CouponService;
 use App\Utils\Helpers;
 use App\Utils\Library\PaymentHelper;
 use App\Utils\Library\Templates\Gateway;
+use App\Utils\Payments\Nano;
 use App\Utils\Payments\PaymentManager;
 use Exception;
 use Illuminate\Container\Container;
@@ -66,6 +67,12 @@ class PaymentController extends Controller
     {
         $payment = Payment::uid()->whereTradeNo($request->input('trade_no'))->first();
         if ($payment) {
+            // Nano 没有回调：买家等待时顺带读一次节点，每单 10 秒最多一次
+            if ($payment->status === 0 && str_starts_with((string) $payment->url, 'nano:') && cache()->add('nano_check_'.$payment->id, 1, 10)) {
+                Nano::check($payment);
+                $payment->refresh();
+            }
+
             if ($payment->status === 1) {
                 // 触发支付成功事件
                 broadcast(new PaymentStatusUpdated($payment->trade_no, 'success', trans('common.success_item', ['attribute' => trans('user.pay')])));

@@ -264,6 +264,8 @@ return [
         'codepay_url' => 'CodePay-Zahlungs-URL',
         'cryptomus_api_key' => 'Cryptomus API-Schlüssel',
         'cryptomus_merchant_uuid' => 'Cryptomus-Händler-UUID',
+        'nano_address' => 'Nano-Adresse (eigenes nano_-Konto)',
+        'nano_rpc_url' => 'Nano-Node-RPC-URL',
         'data_anomaly_notification' => 'Datenanomalie-Warnung',
         'data_exhaust_notification' => 'Datenlimit-Warnung',
         'ddns_key' => 'DDNS-Schlüssel',

@@ -69,6 +69,8 @@ class ConfigSeeder extends Seeder
         'maintenance_time',
         'max_port',
         'min_port',
+        'nano_address',
+        'nano_rpc_url',
         'node_blocked_notification',
         'node_daily_notification',
         'node_offline_notification',

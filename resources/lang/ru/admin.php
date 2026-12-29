@@ -623,6 +623,7 @@ return [
                 'stripe' => 'Stripe',
                 'theadpay' => 'Плоскоголовый платеж',
                 'cryptomus' => 'Cryptomus',
+                'nano' => 'Nano (XNO)',
                 'youzan' => 'Youzan Cloud',
                 'bitpayx' => 'Маггл сокровище',
             ],

@@ -16,6 +16,11 @@
                         <ul class="list-group list-group-dividered">
                             <li class="list-group-item">{{ trans('user.shop.service') . ': ' . $name }}</li>
                             <li class="list-group-item">{{ trans('user.shop.price') . ': ' . $payment->amount_tag }}</li>
+                            @isset($nano)
+                                <li class="list-group-item">{{ trans('user.payment.nano.amount') }}: <strong>{{ $nano['amount'] }} XNO</strong></li>
+                                <li class="list-group-item text-break">{{ trans('user.payment.nano.address') }}: <code>{{ $nano['address'] }}</code></li>
+                                <li class="list-group-item">{{ trans('user.payment.nano.exact') }}</li>
+                            @endisset
                             @if ($days !== 0)
                                 <li class="list-group-item">{{ trans('common.available_date') . ': ' . $days . trans_choice('common.days.attribute', 1) }}</li>
                             @endif

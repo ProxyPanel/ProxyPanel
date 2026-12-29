@@ -624,6 +624,7 @@ return [
                 'stripe' => 'Stripe',
                 'theadpay' => '平头哥支付',
                 'cryptomus' => 'Cryptomus',
+                'nano' => 'Nano (XNO)',
                 'jangopay' => 'JangoPay',
                 'youzan' => '有赞云',
                 'bitpayx' => '麻瓜宝',
@@ -637,6 +638,7 @@ return [
                 'paypal' => '使用商家账号登录<a href="https://www.paypal.com/businessprofile/mytools/apiaccess/firstparty" target="_blank">API凭证申请页</a>获取凭证',
                 'theadpay' => '请到<a href="https://theadpay.com/" target="_blank">平头哥支付 THeadPay</a>申请账号',
                 'cryptomus' => '请到<a href="https://app.cryptomus.com/signup" target="_blank">Cryptomus</a>申请账号并获取API密钥',
+                'nano' => '款项直接打入自己的 Nano 账户，由 Nano 节点（自建或公共 RPC）读取到账；XNO 价格取自 currency-api 汇率',
             ],
         ],
         'placeholder' => [
