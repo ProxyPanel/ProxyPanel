@@ -35,13 +35,14 @@ class NanoPaymentTest extends TestCase
         $this->assertNull(Nano::normalizeAddress('0x52908400098527886E0F7030069857D2E4169EE7'));
     }
 
-    public function test_quote_rounds_up_to_millionths_and_carries_the_tag(): void
+    public function test_quote_has_at_most_six_decimals_and_carries_the_tag(): void
     {
         $raw = Nano::quoteRaw(1.2345674, 42);
 
-        $this->assertSame('1234568000042'.str_repeat('0', 18), $raw);
-        $this->assertSame('1.234568000042', Nano::rawToXno($raw));
-        $this->assertSame('0.000001000001', Nano::rawToXno(Nano::quoteRaw(0.0, 1)), 'never a zero amount');
+        $this->assertSame('1235042'.str_repeat('0', 24), $raw);
+        $this->assertSame('1.235042', Nano::rawToXno($raw), 'typeable by hand and sendable from an exchange');
+        $this->assertSame('1.234999', Nano::rawToXno(Nano::quoteRaw(1.234, 999)));
+        $this->assertSame('0.001001', Nano::rawToXno(Nano::quoteRaw(0.0, 1)), 'never a zero amount');
         $this->assertSame('45', Nano::rawToXno('45'.str_repeat('0', 30)));
     }
 
@@ -149,6 +150,7 @@ class NanoPaymentTest extends TestCase
         $this->assertSame(self::SHOP, $address);
         $this->assertStringStartsWith('28.5', Nano::rawToXno($raw), '6 USD at 4.75 XNO per USD');
         $this->assertNotSame($first->url, $second->url, 'two open payments never share an amount');
+        $this->assertMatchesRegularExpression('/^28\.5[0-9]{0,5}$/', Nano::rawToXno($raw), 'six decimals at most');
     }
 
     public function test_purchase_refuses_an_address_the_node_rejects(): void
@@ -208,7 +210,7 @@ class NanoPaymentTest extends TestCase
     {
         $user = $this->user();
         $order = $this->order($user, 6);
-        $raw = Nano::quoteRaw(28.5, random_int(1, 999999));
+        $raw = Nano::quoteRaw(28.5, random_int(1, 999));
         $payment = Payment::create([
             'trade_no' => 'NANO'.strtoupper(uniqid()),
             'user_id' => $user->id,

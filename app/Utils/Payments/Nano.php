@@ -17,17 +17,18 @@ use Throwable;
 /**
  * Nano (XNO) paid straight to the shop's own account, read back from a Nano node. No processor, no keys on the server.
  *
- * Nano transfers carry no memo, so each payment asks for its own exact amount: the price rounded up to whole millionths
- * of an XNO, plus a tag of 1..999999 x 10^18 raw that no other recent Nano payment uses. A payment is complete when a
+ * Nano transfers carry no memo, so each payment asks for its own exact amount: the price rounded up to 0.001 XNO, plus
+ * a tag of 0.000001..0.000999 XNO so that no other recent Nano payment asks for the same amount. Six decimals can be
+ * typed by hand and sent from an exchange, not only scanned. A payment is complete when a
  * confirmed send of exactly that amount to the shop account appears after the payment was created.
  */
 class Nano implements Gateway
 {
     public const RAW_PER_XNO_DIGITS = 30; // 1 XNO = 10^30 raw
 
-    private const TAG_MAX = 999999;
+    private const TAG_MAX = 999;
 
-    private const TAG_WINDOW_DAYS = 7; // a tag is not reused within this many days
+    private const TAG_WINDOW_DAYS = 7; // an amount is not asked for twice within this many days
 
     private const CLOCK_SKEW = 120; // seconds a node's clock may differ from ours
 
@@ -61,15 +62,14 @@ class Nano implements Gateway
         }
 
         $payment = PaymentHelper::createPayment(auth()->id(), $request->input('id'), $request->input('amount'));
-        $tag = self::freeTag();
-        if ($tag === null) {
+        $raw = self::freeAmount((float) $payment->amount * $rate);
+        if ($raw === null) {
             $payment->failed();
-            Log::alert('【Nano】没有可用的金额标记');
+            Log::alert('【Nano】该金额的标记已全部占用');
 
             return Response::json(['status' => 'fail', 'message' => trans('user.payment.order_creation.failed')]);
         }
 
-        $raw = self::quoteRaw((float) $payment->amount * $rate, $tag);
         $payment->update(['qr_code' => 1, 'url' => self::paymentUri($address, $raw)]);
         $url = route('nano.checkout', ['trade_no' => $payment->trade_no]);
 
@@ -189,39 +189,35 @@ class Nano implements Gateway
         return $data;
     }
 
-    /** A tag no Nano payment from the last few days uses, so amounts of open payments never collide. */
-    private static function freeTag(): ?int
+    /** $xno as an amount no Nano payment of the last few days asks for, or null when every tag for it is taken. */
+    private static function freeAmount(float $xno): ?string
     {
         $used = [];
         Payment::where('url', 'like', 'nano:%')->where('created_at', '>=', now()->subDays(self::TAG_WINDOW_DAYS))->pluck('url')
             ->each(function ($url) use (&$used) {
                 if ($parsed = self::parseUri((string) $url)) {
-                    $used[(int) substr($parsed[1], -24, 6)] = true;
+                    $used[$parsed[1]] = true;
                 }
             });
 
-        for ($i = 0; $i < 20; $i++) {
-            $tag = random_int(1, self::TAG_MAX);
-            if (! isset($used[$tag])) {
-                return $tag;
-            }
-        }
-        for ($tag = 1; $tag <= self::TAG_MAX; $tag++) {
-            if (! isset($used[$tag])) {
-                return $tag;
+        $tags = range(1, self::TAG_MAX);
+        shuffle($tags);
+        foreach ($tags as $tag) {
+            $raw = self::quoteRaw($xno, $tag);
+            if (! isset($used[$raw])) {
+                return $raw;
             }
         }
 
         return null;
     }
 
-    /** $xno rounded up to whole millionths, plus the tag in the 10^18 raw place. */
+    /** $xno rounded up to 0.001 XNO, plus the tag in millionths: at most six decimals. */
     public static function quoteRaw(float $xno, int $tag): string
     {
-        $micro = (int) ceil(round($xno * 1000000, 6));
-        $micro = max($micro, 1);
+        $milli = max((int) ceil(round($xno * 1000, 6)), 1);
 
-        return ($micro * 1000000 + $tag).str_repeat('0', 18);
+        return ($milli * 1000 + $tag).str_repeat('0', 24);
     }
 
     public static function rawToXno(string $raw): string
