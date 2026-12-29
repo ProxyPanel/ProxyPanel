@@ -179,6 +179,9 @@ class Nano implements Gateway
     {
         $response = Http::timeout(10)->asJson()->acceptJson()->post((string) sysConfig('nano_rpc_url'), ['action' => $action] + $params);
         $data = $response->json();
+        if ($action === 'account_history' && is_array($data) && ($data['error'] ?? null) === 'Account not found') {
+            return ['history' => []]; // not opened yet: its first payments are still receivable
+        }
         if (! $response->ok() || ! is_array($data) || isset($data['error'])) {
             throw new \RuntimeException("$action: ".($data['error'] ?? 'HTTP '.$response->status()));
         }

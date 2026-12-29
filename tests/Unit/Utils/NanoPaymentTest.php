@@ -103,6 +103,23 @@ class NanoPaymentTest extends TestCase
         $this->assertSame(0, (int) Order::find($payment->order_id)->status);
     }
 
+    public function test_check_pays_into_an_account_that_was_never_opened(): void
+    {
+        [$payment, $raw] = $this->pendingPayment();
+        config(['settings.nano_rpc_url' => 'https://node.example/rpc']);
+        $sentAt = (string) $payment->created_at->getTimestamp();
+        Http::fake(['node.example/*' => function ($request) use ($raw, $sentAt) {
+            return Http::response(match ($request->data()['action']) {
+                'receivable' => ['blocks' => [self::HASH => ['amount' => $raw, 'source' => self::OTHER]]],
+                'account_history' => ['error' => 'Account not found'],
+                'blocks_info' => ['blocks' => [self::HASH => ['amount' => $raw, 'confirmed' => 'true', 'subtype' => 'send', 'local_timestamp' => $sentAt, 'contents' => ['link_as_account' => self::SHOP]]]],
+            });
+        }]);
+
+        $this->assertTrue(Nano::check($payment));
+        $this->assertSame(2, (int) Order::find($payment->order_id)->status);
+    }
+
     public function test_check_survives_a_node_error(): void
     {
         [$payment] = $this->pendingPayment();
