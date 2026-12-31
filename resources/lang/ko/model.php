@@ -264,6 +264,8 @@ return [
         'codepay_url' => '요청 URL',
         'cryptomus_api_key' => 'Cryptomus API키',
         'cryptomus_merchant_uuid' => 'Cryptomus 머천트UUID',
+        'nano_address' => 'Nano 주소 (본인 nano_ 계정)',
+        'nano_rpc_url' => 'Nano 노드 RPC URL',
         'data_anomaly_notification' => '트래픽 이상 알림',
         'data_exhaust_notification' => '트래픽 고갈 알림',
         'ddns_key' => 'DDNS키',

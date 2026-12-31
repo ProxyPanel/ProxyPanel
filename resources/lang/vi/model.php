@@ -264,6 +264,8 @@ return [
         'codepay_url' => 'URL yêu cầu',
         'cryptomus_api_key' => 'Khóa API Cryptomus',
         'cryptomus_merchant_uuid' => 'UUID thương gia Cryptomus',
+        'nano_address' => 'Địa chỉ Nano (tài khoản nano_ của bạn)',
+        'nano_rpc_url' => 'URL RPC nút Nano',
         'data_anomaly_notification' => 'Thông báo lưu lượng bất thường',
         'data_exhaust_notification' => 'Thông báo cạn kiệt lưu lượng',
         'ddns_key' => 'Khóa DDNS',

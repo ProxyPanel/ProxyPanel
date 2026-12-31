@@ -116,6 +116,11 @@ return [
     ],
     'pay' => 'Proceed to Payment',
     'payment' => [
+        'nano' => [
+            'amount' => 'Send exactly',
+            'address' => 'To the Nano address',
+            'exact' => 'Send the exact amount shown in one transfer: it identifies your order. Payment is confirmed in seconds.',
+        ],
         'jangopay' => [
             'unavailable' => 'JangoPay checkout is not configured or temporarily unavailable.',
             'unknown_creation' => 'Invoice creation is unconfirmed. Please contact support before trying to pay again.',

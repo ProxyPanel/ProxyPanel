@@ -623,6 +623,7 @@ return [
                 'stripe' => 'Stripe',
                 'theadpay' => 'THeadPay',
                 'cryptomus' => 'Cryptomus',
+                'nano' => 'Nano (XNO)',
                 'jangopay' => 'JangoPay',
                 'youzan' => 'YouZan',
                 'bitpayx' => 'BitPayX',
@@ -636,6 +637,7 @@ return [
                 'paypal' => 'ビジネスアカウントで<a href="https://www.paypal.com/businessprofile/mytools/apiaccess/firstparty" target="_blank">API認証情報申請ページ</a>にログインして認証情報取得',
                 'theadpay' => '<a href="https://theadpay.com/" target="_blank">THeadPay</a>でアカウント申請',
                 'cryptomus' => '<a href="https://app.cryptomus.com/signup" target="_blank">Cryptomus</a>でアカウント申請してAPIキー取得',
+                'nano' => '支払いは自分の Nano アカウントに直接届き、Nano ノード（自前または公開 RPC）から読み取ります。XNO 価格は currency-api のレートを使用',
             ],
         ],
         'placeholder' => [

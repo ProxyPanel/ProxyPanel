@@ -40,6 +40,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('hysteria2:sync')->everyMinute()->withoutOverlapping(5);
 
         $schedule->command('jangopay:reconcile --limit=10')->everyFiveMinutes()->withoutOverlapping(120);
+        // Nano 没有回调：每分钟向节点读一次待付款的支付单，一轮只读不写链
+        $schedule->command('nano:check')->everyMinute()->withoutOverlapping(5);
 
         $this->persistOutput($schedule);
     }

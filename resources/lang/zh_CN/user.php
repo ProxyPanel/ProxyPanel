@@ -116,6 +116,11 @@ return [
     ],
     'pay' => '支付',
     'payment' => [
+        'nano' => [
+            'amount' => '请准确转账',
+            'address' => '收款 Nano 地址',
+            'exact' => '请一次性转出上面显示的准确金额：金额用来识别订单。几秒内即可确认到账。',
+        ],
         'jangopay' => [
             'unavailable' => 'JangoPay 尚未完成配置或暂时不可用。',
             'unknown_creation' => '尚无法确认收款单是否创建成功。请先联系客服，避免重复支付。',
